@@ -1,0 +1,289 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/arena.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/perimeter_ground.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/base_floor.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wall_block.png" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/objective_flag.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/breakable_door.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/auto_turret.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/cover_crate.tscn" id="9"]
+[ext_resource type="Script" path="res://scripts/bullet_manager.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/vfx_manager.gd" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/shop_modal.tscn" id="13"]
+
+[sub_resource type="RectangleShape2D" id="RectWallH"]
+size = Vector2(760, 64)
+
+[sub_resource type="RectangleShape2D" id="RectWallV"]
+size = Vector2(64, 540)
+
+[sub_resource type="RectangleShape2D" id="RectBoundH"]
+size = Vector2(3200, 60)
+
+[sub_resource type="RectangleShape2D" id="RectBoundV"]
+size = Vector2(60, 2200)
+
+[node name="Arena" type="Node2D" groups=["pf_scene"]]
+script = ExtResource("1")
+
+[node name="PerimeterFloor" type="Sprite2D" parent="."]
+z_index = -20
+texture_repeat = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12800, 8800)
+
+[node name="BaseFloor" type="Sprite2D" parent="."]
+z_index = -15
+texture_repeat = 2
+position = Vector2(760, 480)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 6720, 4960)
+
+[node name="WorldBounds" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="TopBound" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(1600, 20)
+shape = SubResource("RectBoundH")
+
+[node name="BottomBound" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(1600, 2180)
+shape = SubResource("RectBoundH")
+
+[node name="LeftBound" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(20, 1100)
+shape = SubResource("RectBoundV")
+
+[node name="RightBound" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(3180, 1100)
+shape = SubResource("RectBoundV")
+
+[node name="BaseWalls" type="Node2D" parent="."]
+
+[node name="WallTopLeft" type="StaticBody2D" parent="BaseWalls"]
+position = Vector2(1140, 480)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="BaseWalls/WallTopLeft"]
+texture_repeat = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4")
+region_enabled = true
+region_rect = Rect2(0, 0, 3040, 256)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BaseWalls/WallTopLeft"]
+shape = SubResource("RectWallH")
+
+[node name="WallTopRight" type="StaticBody2D" parent="BaseWalls"]
+position = Vector2(2060, 480)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="BaseWalls/WallTopRight"]
+texture_repeat = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4")
+region_enabled = true
+region_rect = Rect2(0, 0, 3040, 256)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BaseWalls/WallTopRight"]
+shape = SubResource("RectWallH")
+
+[node name="WallBottomLeft" type="StaticBody2D" parent="BaseWalls"]
+position = Vector2(1140, 1720)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="BaseWalls/WallBottomLeft"]
+texture_repeat = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4")
+region_enabled = true
+region_rect = Rect2(0, 0, 3040, 256)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BaseWalls/WallBottomLeft"]
+shape = SubResource("RectWallH")
+
+[node name="WallBottomRight" type="StaticBody2D" parent="BaseWalls"]
+position = Vector2(2060, 1720)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="BaseWalls/WallBottomRight"]
+texture_repeat = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4")
+region_enabled = true
+region_rect = Rect2(0, 0, 3040, 256)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BaseWalls/WallBottomRight"]
+shape = SubResource("RectWallH")
+
+[node name="WallLeftTop" type="StaticBody2D" parent="BaseWalls"]
+position = Vector2(760, 750)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="BaseWalls/WallLeftTop"]
+texture_repeat = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 2160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BaseWalls/WallLeftTop"]
+shape = SubResource("RectWallV")
+
+[node name="WallLeftBottom" type="StaticBody2D" parent="BaseWalls"]
+position = Vector2(760, 1450)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="BaseWalls/WallLeftBottom"]
+texture_repeat = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 2160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BaseWalls/WallLeftBottom"]
+shape = SubResource("RectWallV")
+
+[node name="WallRightTop" type="StaticBody2D" parent="BaseWalls"]
+position = Vector2(2440, 750)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="BaseWalls/WallRightTop"]
+texture_repeat = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 2160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BaseWalls/WallRightTop"]
+shape = SubResource("RectWallV")
+
+[node name="WallRightBottom" type="StaticBody2D" parent="BaseWalls"]
+position = Vector2(2440, 1450)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="BaseWalls/WallRightBottom"]
+texture_repeat = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 2160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BaseWalls/WallRightBottom"]
+shape = SubResource("RectWallV")
+
+[node name="DoorNorth" parent="." instance=ExtResource("7")]
+position = Vector2(1600, 480)
+
+[node name="DoorSouth" parent="." instance=ExtResource("7")]
+position = Vector2(1600, 1720)
+
+[node name="DoorWest" parent="." instance=ExtResource("7")]
+position = Vector2(760, 1100)
+rotation = 1.5707964
+
+[node name="DoorEast" parent="." instance=ExtResource("7")]
+position = Vector2(2440, 1100)
+rotation = 1.5707964
+
+[node name="TurretNW" parent="." instance=ExtResource("8")]
+position = Vector2(1140, 760)
+
+[node name="TurretNE" parent="." instance=ExtResource("8")]
+position = Vector2(2060, 760)
+
+[node name="TurretSW" parent="." instance=ExtResource("8")]
+position = Vector2(1140, 1440)
+
+[node name="TurretSE" parent="." instance=ExtResource("8")]
+position = Vector2(2060, 1440)
+
+[node name="TurretMidW" parent="." instance=ExtResource("8")]
+position = Vector2(1340, 1100)
+
+[node name="TurretMidE" parent="." instance=ExtResource("8")]
+position = Vector2(1860, 1100)
+
+[node name="CrateIn1" parent="." instance=ExtResource("9")]
+position = Vector2(1420, 920)
+
+[node name="CrateIn2" parent="." instance=ExtResource("9")]
+position = Vector2(1780, 920)
+
+[node name="CrateIn3" parent="." instance=ExtResource("9")]
+position = Vector2(1420, 1280)
+
+[node name="CrateIn4" parent="." instance=ExtResource("9")]
+position = Vector2(1780, 1280)
+
+[node name="CrateIn5" parent="." instance=ExtResource("9")]
+position = Vector2(1020, 1000)
+
+[node name="CrateIn6" parent="." instance=ExtResource("9")]
+position = Vector2(1020, 1200)
+
+[node name="CrateIn7" parent="." instance=ExtResource("9")]
+position = Vector2(2180, 1000)
+
+[node name="CrateIn8" parent="." instance=ExtResource("9")]
+position = Vector2(2180, 1200)
+
+[node name="CrateIn9" parent="." instance=ExtResource("9")]
+position = Vector2(1480, 680)
+
+[node name="CrateIn10" parent="." instance=ExtResource("9")]
+position = Vector2(1720, 680)
+
+[node name="CrateIn11" parent="." instance=ExtResource("9")]
+position = Vector2(1480, 1520)
+
+[node name="CrateIn12" parent="." instance=ExtResource("9")]
+position = Vector2(1720, 1520)
+
+[node name="CrateOutW1" parent="." instance=ExtResource("9")]
+position = Vector2(560, 940)
+
+[node name="CrateOutW2" parent="." instance=ExtResource("9")]
+position = Vector2(560, 1260)
+
+[node name="CrateOutE1" parent="." instance=ExtResource("9")]
+position = Vector2(2640, 940)
+
+[node name="CrateOutE2" parent="." instance=ExtResource("9")]
+position = Vector2(2640, 1260)
+
+[node name="ObjectiveFlag" parent="." instance=ExtResource("6")]
+position = Vector2(1600, 1100)
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("5")]
+position = Vector2(460, 1100)
+
+[node name="BulletManager" type="Node2D" parent="."]
+script = ExtResource("10")
+
+[node name="VFXManager" type="Node2D" parent="."]
+script = ExtResource("11")
+
+[node name="HUD" parent="." instance=ExtResource("12")]
+
+[node name="ShopModal" parent="." instance=ExtResource("13")]
