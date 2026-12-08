@@ -40,7 +40,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
-size = Vector2(368, 104.5)
+size = Vector2(48, 14.625)
 
 [node name="bullet" type="Area2D" unique_id=807304896]
 script = ExtResource("1_y25gk")
@@ -51,7 +51,7 @@ script = ExtResource("1_y25gk")
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_02ln8")
 autoplay = "default"
-frame_progress = 0.20767392
+frame_progress = 0.7886512
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=482596315]
 shape = SubResource("RectangleShape2D_qhqgy")
