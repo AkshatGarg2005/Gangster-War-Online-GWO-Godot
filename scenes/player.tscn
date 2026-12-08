@@ -151,7 +151,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_2jsqu"]
 radius = 11.0453615
 
-[node name="Node2D" type="Node2D" unique_id=269884532]
+[node name="player" type="Node2D" unique_id=269884532]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=2024675760]
 scale = Vector2(1.5, 1.5)
@@ -166,9 +166,7 @@ root_node = NodePath("../..")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=2026636920]
 scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_3rm42")
-animation = &"walk_up"
-frame = 5
-frame_progress = 0.6338619
+animation = &"walk_left"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1015654838]
 position = Vector2(0, 21.999994)
