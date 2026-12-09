@@ -236,6 +236,10 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_2jsqu"]
 radius = 15.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h7slx"]
+radius = 54.0
+height = 232.0
+
 [node name="player" type="Node2D" unique_id=269884532]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=2024675760 groups=["player"]]
@@ -248,8 +252,9 @@ root_node = NodePath("../..")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1323732687]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_4aj02")
-animation = &"walk_right"
+animation = &"shoot_right"
 autoplay = "idle"
+frame_progress = 0.60193807
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=79379731]
 zoom = Vector2(0.5, 0.5)
@@ -268,3 +273,10 @@ offset_bottom = -39.333313
 scale = Vector2(0.4, 0.4)
 value = 75.0
 show_percentage = false
+
+[node name="hitbox" type="CollisionShape2D" parent="CharacterBody2D" unique_id=482971954]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CapsuleShape2D_h7slx")
+
+[node name="Muzzle" type="Marker2D" parent="CharacterBody2D" unique_id=896510650]
+position = Vector2(65, 15)

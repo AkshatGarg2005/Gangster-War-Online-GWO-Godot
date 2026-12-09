@@ -2,7 +2,7 @@ extends Area2D
 
 @export var speed: float = 1100.0
 @export var lifetime: float = 1.2
-@export var damage: int = 1
+@export var damage: int = 25
 @export var spawn_grace_time: float = 0.04
 
 var direction: Vector2 = Vector2.RIGHT
@@ -13,8 +13,9 @@ var _has_hit: bool = false
 var _age: float = 0.0
 
 func _ready() -> void:
-	body_entered.connect(_on_body_entered)
-	area_entered.connect(_on_area_entered)
+	add_to_group("bullets")
+	body_shape_entered.connect(_on_body_shape_entered)
+	area_shape_entered.connect(_on_area_shape_entered)
 	get_tree().create_timer(lifetime).timeout.connect(_destroy_bullet)
 
 func _physics_process(delta: float) -> void:
@@ -38,19 +39,36 @@ func _is_self_or_friendly(node: Node) -> bool:
 		return true
 	return false
 
-func _on_body_entered(body: Node2D) -> void:
-	if _is_self_or_friendly(body):
-		return
-	if body.has_method("take_damage"):
-		body.take_damage(damage)
-	_destroy_bullet()
+func _get_hit_shape_node(collider: CollisionObject2D, shape_index: int) -> Node:
+	var owner_id := collider.shape_find_owner(shape_index)
+	return collider.shape_owner_get_owner(owner_id)
 
-func _on_area_entered(area: Area2D) -> void:
-	if _is_self_or_friendly(area):
+func _handle_hit(collider: Node, shape_index: int, is_area: bool) -> void:
+	if _is_self_or_friendly(collider):
 		return
-	if area.has_method("take_damage"):
-		area.take_damage(damage)
-	_destroy_bullet()
+
+	var target: Node = null
+	if collider.has_method("take_damage"):
+		target = collider
+	elif collider.get_parent() != null and collider.get_parent().has_method("take_damage"):
+		target = collider.get_parent()
+
+	if target != null:
+		if collider is CollisionObject2D:
+			var hit_shape := _get_hit_shape_node(collider, shape_index)
+			if hit_shape == null or hit_shape.name != "hitbox":
+				return
+		target.take_damage(damage)
+		_destroy_bullet()
+	elif not is_area:
+		# Hit a solid wall or non-damageable physics body
+		_destroy_bullet()
+
+func _on_body_shape_entered(_body_rid: RID, body: Node2D, body_shape_index: int, _local_shape_index: int) -> void:
+	_handle_hit(body, body_shape_index, false)
+
+func _on_area_shape_entered(_area_rid: RID, area: Area2D, area_shape_index: int, _local_shape_index: int) -> void:
+	_handle_hit(area, area_shape_index, true)
 
 func _destroy_bullet() -> void:
 	if _has_hit or not is_inside_tree():

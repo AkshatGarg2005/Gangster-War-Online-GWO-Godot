@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://dvsykfsfpvxpq" path="res://assets/enemies/ranger/ranger_sheet.png" id="1_p2xop"]
 [ext_resource type="Script" uid="uid://dufjjhvf2uxv2" path="res://scripts/ranger.gd" id="1_puu3n"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_judsp"]
+size = Vector2(2081.6875, 1083)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_puu3n"]
 atlas = ExtResource("1_p2xop")
 region = Rect2(0, 1364, 341, 341)
@@ -235,17 +238,23 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_puu3n"]
 radius = 17.029387
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_judsp"]
+radius = 25.0
+height = 98.0
+
 [node name="Ranger" type="CharacterBody2D" unique_id=2091170980]
 script = ExtResource("1_puu3n")
+
+[node name="range" type="CollisionShape2D" parent="." unique_id=834688224]
+shape = SubResource("RectangleShape2D_judsp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1514402141]
 texture_filter = 1
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_era0t")
-animation = &"shoot"
+animation = &"idle"
 autoplay = "idle"
-frame = 4
-frame_progress = 1.0
+frame_progress = 0.9197315
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=822622935]
 position = Vector2(0, 49)
@@ -255,7 +264,7 @@ shape = SubResource("CircleShape2D_puu3n")
 position = Vector2(65, 15)
 
 [node name="ShootTimer" type="Timer" parent="." unique_id=1152741088]
-wait_time = 1.5
+wait_time = 0.009999999999999998
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1522083156]
 modulate = Color(0, 1, 0, 1)
@@ -266,3 +275,6 @@ offset_bottom = -29.333313
 scale = Vector2(0.4, 0.4)
 value = 75.0
 show_percentage = false
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=1908312623]
+shape = SubResource("CapsuleShape2D_judsp")

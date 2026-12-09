@@ -1,10 +1,11 @@
 extends CharacterBody2D
 
-@export var move_speed: float = 680.0
+@export var move_speed: float = 700.0
 @export var fire_cooldown: float = 0.16
 @export var bullet_scene: PackedScene
 
-@export var max_hp: int = 4
+@export var max_hp: int = 100
+@export var respawn_time: float = 3.0
 @export var health_bar_visible_time: float = 1.5
 
 @export var muzzle_front_pistol: Vector2 = Vector2(20, -2)
@@ -14,6 +15,7 @@ extends CharacterBody2D
 
 @onready var anim_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health_bar: ProgressBar = $HealthBar
+@onready var hitbox: CollisionShape2D = get_node_or_null("hitbox")
 
 const ANIM_DEATH := "death"
 const ANIM_HIT := "hit"
@@ -25,7 +27,7 @@ const ANIM_WALK_RIGHT := "walk_right"
 const COLOR_HEALTH_GREEN := Color(0.18, 0.85, 0.28)
 const COLOR_HEALTH_RED := Color(0.95, 0.18, 0.18)
 
-var current_hp: int = 4
+var current_hp: int = 100
 var is_dead: bool = false
 var is_hit: bool = false
 var can_shoot: bool = true
@@ -147,7 +149,7 @@ func _shoot(target_pos: Vector2) -> void:
 	is_shooting = false
 	can_shoot = true
 
-func take_damage(amount: int = 1) -> void:
+func take_damage(amount: int = 25) -> void:
 	if is_dead or is_hit:
 		return
 
@@ -177,9 +179,40 @@ func die() -> void:
 	is_shooting = false
 	is_hit = false
 	velocity = Vector2.ZERO
+	if hitbox != null:
+		hitbox.set_deferred("disabled", true)
 	if health_bar != null:
 		health_bar.visible = false
 	_play_anim(ANIM_DEATH)
+
+	await get_tree().create_timer(respawn_time).timeout
+	respawn()
+
+func respawn() -> void:
+	var spawn_marker := get_tree().current_scene.find_child("player_spawn", true, false)
+	if spawn_marker == null:
+		spawn_marker = get_tree().current_scene.find_child("player spawn", true, false)
+
+	if spawn_marker is Node2D:
+		global_position = spawn_marker.global_position
+	else:
+		global_position = Vector2.ZERO
+
+	current_hp = max_hp
+	is_dead = false
+	is_hit = false
+	is_shooting = false
+	can_shoot = true
+
+	if hitbox != null:
+		hitbox.set_deferred("disabled", false)
+	if health_bar != null:
+		health_bar.value = current_hp
+		health_bar.visible = false
+		if _fill_style != null:
+			_fill_style.bg_color = COLOR_HEALTH_GREEN
+
+	_play_anim(ANIM_IDLE)
 
 func _play_anim(anim_name: String) -> void:
 	if anim_sprite.sprite_frames != null and anim_sprite.sprite_frames.has_animation(anim_name):
