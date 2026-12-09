@@ -284,6 +284,7 @@ texture_region_size = Vector2i(128, 128)
 
 [sub_resource type="TileSet" id="TileSet_mw58q"]
 tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_4aj02")
 sources/1 = SubResource("TileSetAtlasSource_kms1i")
 

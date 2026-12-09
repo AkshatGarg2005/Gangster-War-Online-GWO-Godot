@@ -238,7 +238,7 @@ radius = 15.0
 
 [node name="player" type="Node2D" unique_id=269884532]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=2024675760]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=2024675760 groups=["player"]]
 script = ExtResource("1_g2els")
 bullet_scene = ExtResource("2_qhqgy")
 
@@ -248,9 +248,8 @@ root_node = NodePath("../..")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1323732687]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_4aj02")
-animation = &"shoot_idle"
+animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.00095680024
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=79379731]
 zoom = Vector2(0.5, 0.5)
