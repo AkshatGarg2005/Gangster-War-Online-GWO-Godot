@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed: float = 120.0
+@export var speed: float = 680.0
 @export var detect_range: float = 450.0
 @export var stop_range: float = 220.0
 @export var max_hp: int = 100
@@ -17,6 +17,7 @@ var is_dead: bool = false
 var is_shooting: bool = false
 
 func _ready() -> void:
+	add_to_group("enemies")
 	hp = max_hp
 	hp_bar.max_value = max_hp
 	hp_bar.value = hp
@@ -70,8 +71,13 @@ func _on_shoot_timer_timeout() -> void:
 
 	if bullet_scene:
 		var b = bullet_scene.instantiate()
+		var dir = (player.global_position - muzzle.global_position).normalized()
+		b.shooter = self
+		b.is_enemy_bullet = true
+		b.direction = dir
+		b.rotation = dir.angle()
 		b.global_position = muzzle.global_position
-		b.rotation = (player.global_position - muzzle.global_position).angle()
+		b.modulate = Color("#22ff49")
 		get_tree().current_scene.add_child(b)
 
 func take_damage(amount: int) -> void:

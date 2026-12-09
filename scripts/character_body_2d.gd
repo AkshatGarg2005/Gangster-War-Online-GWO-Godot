@@ -4,7 +4,7 @@ extends CharacterBody2D
 @export var fire_cooldown: float = 0.16
 @export var bullet_scene: PackedScene
 
-@export var max_hp: int = 100
+@export var max_hp: int = 4
 @export var health_bar_visible_time: float = 1.5
 
 @export var muzzle_front_pistol: Vector2 = Vector2(20, -2)
@@ -25,7 +25,7 @@ const ANIM_WALK_RIGHT := "walk_right"
 const COLOR_HEALTH_GREEN := Color(0.18, 0.85, 0.28)
 const COLOR_HEALTH_RED := Color(0.95, 0.18, 0.18)
 
-var current_hp: int = 100
+var current_hp: int = 4
 var is_dead: bool = false
 var is_hit: bool = false
 var can_shoot: bool = true
@@ -39,6 +39,7 @@ var _fill_style: StyleBoxFlat
 var _bg_style: StyleBoxFlat
 
 func _ready() -> void:
+	add_to_group("player")
 	current_hp = max_hp
 	_setup_health_bar()
 
@@ -72,22 +73,18 @@ func _physics_process(delta: float) -> void:
 		_play_anim(ANIM_DEATH)
 		return
 
-	# 1. Move in 8 directions
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = input_dir * move_speed
 	move_and_slide()
 
-	# 2. Always face/flip toward the mouse cursor (left = flip_h true, right = flip_h false)
 	var mouse_pos := get_global_mouse_position()
 	facing_left = mouse_pos.x < global_position.x
 	anim_sprite.flip_h = facing_left
 
-	# 3. Shoot while moving or standing still
 	var wants_to_shoot := Input.is_action_pressed("shoot") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 	if wants_to_shoot and can_shoot:
 		_shoot(mouse_pos)
 
-	# 4. Animation priority: death -> hit -> shooting (walk vs idle) -> walk_right -> idle
 	var is_moving := input_dir.length() > 0.01
 	var shooting_now := wants_to_shoot or is_shooting
 
@@ -150,7 +147,7 @@ func _shoot(target_pos: Vector2) -> void:
 	is_shooting = false
 	can_shoot = true
 
-func take_damage(amount: int = 10) -> void:
+func take_damage(amount: int = 1) -> void:
 	if is_dead or is_hit:
 		return
 

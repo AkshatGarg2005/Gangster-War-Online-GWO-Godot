@@ -51,7 +51,7 @@ script = ExtResource("1_y25gk")
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_02ln8")
 autoplay = "default"
-frame_progress = 0.11877072
+frame_progress = 0.43082458
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=482596315]
 shape = SubResource("RectangleShape2D_qhqgy")
