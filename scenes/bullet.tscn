@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ilv6klm4gh6c"]
 
 [ext_resource type="Texture2D" uid="uid://cxogo5cbhv8pr" path="res://assets/bullet/bullet.png" id="1_mkf8s"]
-[ext_resource type="Script" uid="uid://dobh22ht4uwvd" path="res://scenes/bullet.gd" id="1_y25gk"]
+[ext_resource type="Script" uid="uid://dobh22ht4uwvd" path="res://scripts/bullet.gd" id="1_y25gk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y25gk"]
 atlas = ExtResource("1_mkf8s")
@@ -51,7 +51,7 @@ script = ExtResource("1_y25gk")
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_02ln8")
 autoplay = "default"
-frame_progress = 0.43082458
+frame_progress = 0.9422173
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=482596315]
 shape = SubResource("RectangleShape2D_qhqgy")

@@ -3,7 +3,8 @@ extends CharacterBody2D
 @export var speed: float = 680.0
 @export var detect_range: float = 450.0
 @export var stop_range: float = 220.0
-@export var max_hp: int = 100
+@export var fire_rate: float = 0.5
+@export var max_hp: int = 4
 @export var bullet_scene: PackedScene = preload("res://scenes/bullet.tscn")
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
@@ -21,6 +22,7 @@ func _ready() -> void:
 	hp = max_hp
 	hp_bar.max_value = max_hp
 	hp_bar.value = hp
+	shoot_timer.wait_time = fire_rate
 	shoot_timer.timeout.connect(_on_shoot_timer_timeout)
 	anim.animation_finished.connect(_on_anim_finished)
 
