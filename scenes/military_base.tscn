@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bprwuushw52mk" path="res://assets/military_base/military_base_tileset.png" id="1_guvy6"]
 [ext_resource type="Texture2D" uid="uid://dag6ylsve3si1" path="res://assets/military_base/military_base_tileset2.png" id="2_1ehd1"]
 [ext_resource type="PackedScene" uid="uid://b82gc31mwqahy" path="res://scenes/player.tscn" id="2_4aj02"]
+[ext_resource type="PackedScene" uid="uid://wjnaoss0gpla" path="res://scenes/ranger.tscn" id="4_kms1i"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4aj02"]
 texture = ExtResource("1_guvy6")
@@ -301,3 +302,6 @@ layer_2/name = "objetcs2"
 layer_2/tile_data = PackedInt32Array(-917505, 131072, 2, -851969, 131072, 3, -983040, 196608, 2, -917504, 196608, 3, -917507, 393216, 2, -851971, 393216, 3, -917506, 458752, 2, -851970, 458752, 3, -983039, 393216, 2, -917503, 393216, 3, -983038, 458752, 2, -917502, 458752, 3, -983037, 524288, 2, -917501, 524288, 3, -983036, 589824, 2, -917500, 589824, 3, -917509, 524288, 2, -851973, 524288, 3, -917508, 589824, 2, -851972, 589824, 3, -917511, 786432, 2, -851975, 786432, 3, -917510, 851968, 2, -851974, 851968, 3, -917513, 786432, 2, -851977, 786432, 3, -917512, 851968, 2, -851976, 851968, 3, -917515, 786432, 2, -851979, 786432, 3, -917514, 851968, 2, -851978, 851968, 3, -917517, 786432, 2, -851981, 786432, 3, -917516, 851968, 2, -851980, 851968, 3, -983035, 786432, 2, -917499, 786432, 3, -983034, 851968, 2, -917498, 851968, 3, -983033, 786432, 2, -917497, 786432, 3, -983032, 851968, 2, -917496, 851968, 3, -983031, 786432, 2, -917495, 786432, 3, -983030, 851968, 2, -917494, 851968, 3, -983029, 786432, 2, -917493, 786432, 3, -983028, 851968, 2, -917492, 851968, 3, -1114105, 786432, 6, -1048569, 786432, 7, -1114104, 851968, 6, -1048568, 851968, 7)
 
 [node name="player" parent="." unique_id=269884532 instance=ExtResource("2_4aj02")]
+
+[node name="Ranger" parent="." unique_id=2091170980 instance=ExtResource("4_kms1i")]
+position = Vector2(0, -2114)

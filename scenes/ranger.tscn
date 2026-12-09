@@ -135,7 +135,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"death",
-"speed": 8.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -149,7 +149,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"hurt",
-"speed": 6.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -166,7 +166,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 6.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -189,7 +189,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run",
-"speed": 8.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -209,7 +209,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run_shoot",
-"speed": 8.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -229,7 +229,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"shoot",
-"speed": 8.0
+"speed": 10.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_puu3n"]
@@ -242,23 +242,27 @@ script = ExtResource("1_puu3n")
 texture_filter = 1
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_era0t")
-animation = &"idle"
+animation = &"shoot"
 autoplay = "idle"
+frame = 4
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=822622935]
 position = Vector2(0, 49)
 shape = SubResource("CircleShape2D_puu3n")
-
-[node name="HealthBar" type="ProgressBar" parent="." unique_id=663143774]
-offset_left = -39.0
-offset_top = -73.0
-offset_right = 40.0
-offset_bottom = -56.0
-value = 75.0
-show_percentage = false
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1252838495]
 position = Vector2(65, 15)
 
 [node name="ShootTimer" type="Timer" parent="." unique_id=1152741088]
 wait_time = 1.5
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1522083156]
+modulate = Color(0, 1, 0, 1)
+offset_left = -41.0
+offset_top = -76.0
+offset_right = 163.99997
+offset_bottom = -29.333313
+scale = Vector2(0.4, 0.4)
+value = 75.0
+show_percentage = false

@@ -134,7 +134,7 @@ animations = [{
 "duration": 30.0,
 "texture": SubResource("AtlasTexture_fjrip")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"death",
 "speed": 10.0
 }, {
@@ -148,7 +148,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y4r1p")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"hit",
 "speed": 10.0
 }, {
@@ -248,7 +248,7 @@ root_node = NodePath("../..")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1323732687]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_4aj02")
-animation = &"idle"
+animation = &"walk_right"
 autoplay = "idle"
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=79379731]
