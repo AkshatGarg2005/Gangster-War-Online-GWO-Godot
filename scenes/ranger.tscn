@@ -264,7 +264,7 @@ shape = SubResource("CircleShape2D_puu3n")
 position = Vector2(65, 15)
 
 [node name="ShootTimer" type="Timer" parent="." unique_id=1152741088]
-wait_time = 0.009999999999999998
+wait_time = 0.00999999999999999
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1522083156]
 modulate = Color(0, 1, 0, 1)
@@ -273,7 +273,7 @@ offset_top = -76.0
 offset_right = 163.99997
 offset_bottom = -29.333313
 scale = Vector2(0.4, 0.4)
-value = 75.0
+value = 100.0
 show_percentage = false
 
 [node name="hitbox" type="CollisionShape2D" parent="." unique_id=1908312623]

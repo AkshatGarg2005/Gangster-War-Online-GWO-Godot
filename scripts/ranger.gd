@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 enum State { IDLE, IN_RANGE, CHASING, RETURNING }
 
-@export var speed: float = 700.0
+@export var speed: float = 600.0
 @export var fire_rate: float = 0.16
 @export var max_hp: int = 100
 @export var respawn_time: float = 3.0

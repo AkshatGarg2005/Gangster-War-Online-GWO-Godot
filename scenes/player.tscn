@@ -234,11 +234,11 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2jsqu"]
-radius = 15.0
+radius = 16.124516
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h7slx"]
-radius = 54.0
-height = 232.0
+radius = 62.0
+height = 244.0
 
 [node name="player" type="Node2D" unique_id=269884532]
 
@@ -271,7 +271,7 @@ offset_top = -86.0
 offset_right = 163.99997
 offset_bottom = -39.333313
 scale = Vector2(0.4, 0.4)
-value = 75.0
+value = 100.0
 show_percentage = false
 
 [node name="hitbox" type="CollisionShape2D" parent="CharacterBody2D" unique_id=482971954]

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var move_speed: float = 700.0
+@export var move_speed: float = 680.0
 @export var fire_cooldown: float = 0.16
 @export var bullet_scene: PackedScene
 
