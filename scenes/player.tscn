@@ -260,7 +260,7 @@ frame_progress = 0.60193807
 zoom = Vector2(0.5, 0.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1015654838]
-position = Vector2(0, 55)
+position = Vector2(0, 44)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("CircleShape2D_2jsqu")
 
